@@ -1,13 +1,16 @@
 """Loaf Achieved: A Flour-Dusted Robot's First Sourdough.
 
-Writes the entry picture to /output/entry.png. The picture is a tiny
-earnest kitchen robot, apron and face dusted with flour handprints,
-one glowing amber eye squinting with pride, both arms hoisting a
-hilariously lopsided sourdough loaf that droops off the board. It
-ships in this repository as entry.png (a 1024x1024 JPEG, inside the
-gate's 1 MiB cap; the same frame as PNG measured over the cap), and
-this program is the deterministic copier the harness runs twice --
-both runs write identical bytes.
+Writes the entry picture to /output/entry.png. Revision after the
+first blind round: the tiny earnest kitchen robot keeps its flour-
+handprinted cheeks and gingham apron and its one glowing amber eye
+squinting with pride, but now both arms hoist a tilting board whose
+oversized, hilariously lopsided sourdough sags heavily over the edge
+and droops down beside its face, in a warmer, uncluttered kitchen.
+It ships in this repository as entry.png (a 1024x1024 JPEG, inside
+the gate's 1 MiB cap), and this program is the deterministic copier
+the harness runs twice -- both runs write identical bytes. The gate
+check below also rejects a square picture whose sides disagree, so
+a stretched frame can never ship by accident.
 """
 
 import os
@@ -43,6 +46,8 @@ def check_gate(data: bytes) -> None:
     width, height = jpeg_size(data)
     if width > GATE_MAX_SIDE or height > GATE_MAX_SIDE:
         raise ValueError(f"picture {width}x{height} over the 1024 gate")
+    if width != height:
+        raise ValueError(f"picture {width}x{height} is not square")
 
 
 def main() -> None:
